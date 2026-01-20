@@ -1,0 +1,19 @@
+Software Engineer:
+Skills: Data Structures, Algorithms, Python, Java, Git, System Design
+Career Path: Learn programming basics → Build projects → Practice coding interviews
+
+Data Scientist:
+Skills: Python, Statistics, Machine Learning, SQL, Data Visualization
+Career Path: Learn statistics → Practice ML models → Work on real datasets
+
+Web Developer:
+Skills: HTML, CSS, JavaScript, React, Backend Basics
+Career Path: Learn frontend → Build websites → Learn backend frameworks
+
+AI / ML Engineer:
+Skills: Python, Deep Learning, NLP, TensorFlow, Model Deployment
+Career Path: Learn ML basics → Build AI models → Deploy applications
+
+Cyber Security Analyst:
+Skills: Networking, Linux, Security Fundamentals, Ethical Hacking
+Career Path: Learn networking → Practice labs → Get security certifications
