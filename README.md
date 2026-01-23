@@ -33,5 +33,3 @@ This project is designed as a **hackathon-ready prototype** with a clean UI and 
 
 ---
 
-## 📂 Project Structure
-
