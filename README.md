@@ -1,20 +1,37 @@
-🎓 Smart Mentor AI
+# 🎓 Smart Mentor AI
 
-Description:
-Smart Mentor AI is a Streamlit-based web app that acts as an AI-powered career mentor. It provides career suggestions, required skills, learning roadmap, and motivational advice based on your input.
+Smart Mentor AI is a Streamlit-based career guidance web application that helps users explore different tech career paths and get structured guidance for each role.
 
-Features:
+This project is designed as a **hackathon-ready prototype** with a clean UI and clear user flow.
 
-Enter your career goal or interest
+---
 
-Get:
+## 🚀 Features
 
-Best career suggestion
+- 🎯 Displays **6 curated career options**
+- 🧑‍💻 User selects **one career path**
+- 🤖 Mentor-style guidance shown **only for the selected career**
+- 🎨 Modern UI with custom CSS
+- ⚡ Fast, lightweight, and easy to extend
 
-Required skills
+---
 
-Clear 3-step learning roadmap
+## 🧭 User Flow
 
-Motivation advice
+1. App loads and shows available career options  
+2. User selects a career (Web, Data, AI, etc.)  
+3. User clicks **Ask Mentor**  
+4. App displays **detailed guidance for that career only**
 
-Powered by OpenAI API (gpt-3.5-turbo recommended for free-tier users)
+---
+
+## 🛠️ Tech Stack
+
+- **Python**
+- **Streamlit**
+- **HTML / CSS (custom styling)**
+
+---
+
+## 📂 Project Structure
+
