@@ -1,71 +1,114 @@
 import streamlit as st
-from openai import OpenAI
-import os
-from dotenv import load_dotenv
 
-# ----------------------------
-# Load environment variables
-# ----------------------------
-load_dotenv()  # loads .env
-api_key = os.getenv("OPENAI_API_KEY")
+# ---------- Page Config ----------
+st.set_page_config(
+    page_title="Smart Mentor AI",
+    page_icon="🎓",
+    layout="centered"
+)
 
-if not api_key:
-    st.error("⚠️ OpenAI API key not found. Please add it in .env")
-    st.stop()
+# ---------- Custom CSS ----------
+st.markdown("""
+<style>
+.main {
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+}
+.title {
+    text-align: center;
+    font-size: 46px;
+    font-weight: 800;
+}
+.subtitle {
+    text-align: center;
+    font-size: 18px;
+    opacity: 0.85;
+}
+.card {
+    background: linear-gradient(145deg, #1e293b, #020617);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+    margin-top: 30px;
+}
+.stButton>button {
+    background: linear-gradient(90deg, #06b6d4, #3b82f6);
+    color: white;
+    border-radius: 14px;
+    height: 50px;
+    font-size: 18px;
+    font-weight: 600;
+}
+</style>
+""", unsafe_allow_html=True)
 
-# ----------------------------
-# OpenAI Client
-# ----------------------------
-client = OpenAI(api_key=api_key)
+# ---------- Header ----------
+st.markdown("<div class='title'>🎓 Smart Mentor AI</div>", unsafe_allow_html=True)
+st.markdown("<div class='subtitle'>AI-powered Career Guidance Platform</div><br>", unsafe_allow_html=True)
 
-# ----------------------------
-# Load Career Knowledge
-# ----------------------------
-try:
-    with open("data/career_data.txt", "r") as f:
-        career_knowledge = f.read()
-except FileNotFoundError:
-    st.warning("Career knowledge file not found. Using empty knowledge.")
-    career_knowledge = ""
+# ---------- Career Data ----------
+careers = {
+    "Web Developer": {
+        "icon": "🌐",
+        "desc": "Build modern websites and web applications.",
+        "skills": "HTML, CSS, JavaScript, React, Backend",
+        "roadmap": "Frontend → Projects → Backend → Deployment"
+    },
+    "Data Scientist": {
+        "icon": "📊",
+        "desc": "Analyze data and extract meaningful insights.",
+        "skills": "Python, Statistics, Machine Learning",
+        "roadmap": "Math → Python → ML → Real Data"
+    },
+    "AI / ML Engineer": {
+        "icon": "🤖",
+        "desc": "Develop intelligent systems using AI.",
+        "skills": "Python, Deep Learning, NLP",
+        "roadmap": "ML Basics → Models → Deploy"
+    },
+    "Cyber Security": {
+        "icon": "🔐",
+        "desc": "Protect systems from cyber threats.",
+        "skills": "Linux, Networking, Security",
+        "roadmap": "Basics → Labs → Certifications"
+    },
+    "Cloud Engineer": {
+        "icon": "☁️",
+        "desc": "Design and manage cloud infrastructure.",
+        "skills": "AWS, Docker, DevOps",
+        "roadmap": "Cloud Basics → CI/CD → Scaling"
+    },
+    "Mobile App Developer": {
+        "icon": "📱",
+        "desc": "Create mobile apps for Android & iOS.",
+        "skills": "Flutter, React Native",
+        "roadmap": "UI → APIs → App Store"
+    }
+}
 
-# ----------------------------
-# Streamlit UI
-# ----------------------------
-st.set_page_config(page_title="Smart Mentor AI", page_icon="🎓")
-st.title("🎓 Smart Mentor AI")
-st.subheader("Your AI-powered Career Guide")
+# ---------- Career Selection ----------
+st.subheader("🎯 Choose Your Career Path")
 
-user_goal = st.text_input("Enter your career goal or interest:")
+career_choice = st.selectbox(
+    "Select one career",
+    ["-- Select a career --"] + list(careers.keys())
+)
 
-if st.button("Ask Mentor"):
-    if not user_goal.strip():
-        st.warning("Please enter a career goal.")
+# ---------- Ask Mentor ----------
+if st.button("🚀 Ask Mentor"):
+    if career_choice == "-- Select a career --":
+        st.warning("Please select a career option")
     else:
-        prompt = f"""
-You are a smart AI career mentor.
+        c = careers[career_choice]
 
-Use the following career knowledge:
-{career_knowledge}
+        st.markdown(f"""
+        <div class="card">
+            <h2>{c['icon']} {career_choice}</h2>
+            <p><b>What you'll do:</b><br>{c['desc']}</p>
+            <p><b>Skills Required:</b><br>{c['skills']}</p>
+            <p><b>Learning Roadmap:</b><br>{c['roadmap']}</p>
+        </div>
+        """, unsafe_allow_html=True)
 
-Student query:
-{user_goal}
-
-Provide:
-1. Best career suggestion
-2. Required skills
-3. Clear 3-step learning roadmap
-4. Motivation advice
-"""
-
-        try:
-            response = client.chat.completions.create(
-                model="gpt-3.5-turbo",  # safer for free-tier
-                 messages=[{"role": "user", "content": "Hello"}]
-            )
-            st.success("Mentor Advice:")
-            st.write(response.choices[0].message.content)
-        except Exception as e:
-            st.error(f"⚠️ Something went wrong: {e}")
-
-# Optional: show first few characters of API key (for testing only)
-st.write("API Key Loaded:", api_key[:10] + "...")
+# ---------- Footer ----------
+st.markdown("<br><center>⚡ Smart Mentor AI • Hackathon Prototype</center>", unsafe_allow_html=True)
